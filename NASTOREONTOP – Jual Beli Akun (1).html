@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NASTOREONTOP – Jual Beli Akun</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--sub:#6c6c70;--line:rgba(60,60,67,.18);
+  --red:#ff3b30;--red2:#c4161c;--glass:rgba(249,249,251,.78);--fill:rgba(118,118,128,.12);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000;--card:#1c1c1e;--text:#f5f5f7;--sub:#98989f;--line:rgba(84,84,88,.6);
+  --glass:rgba(22,22,24,.78);--fill:rgba(118,118,128,.24);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--text:#f5f5f7;--sub:#98989f;--line:rgba(84,84,88,.6);--glass:rgba(22,22,24,.78);--fill:rgba(118,118,128,.24);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:10}
+.app{max-width:520px;margin:0 auto;padding:0 16px 110px;position:relative;z-index:1}
+.hero{margin:12px 0 18px;border-radius:26px;padding:22px 20px;color:#fff;background:linear-gradient(135deg,#ff453a,#b3121a 70%,#5a0a0f);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-30px;bottom:-40px;width:170px;height:170px;background:rgba(255,255,255,.1);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.hero small{opacity:.85;font-size:13px}
+.hero h1{margin:4px 0 6px;font-size:30px;letter-spacing:-.02em;font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.hero p{margin:0;font-size:14px;opacity:.9;max-width:78%}
+.badges{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.badges span{background:rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600}
+h2{font-size:22px;letter-spacing:-.02em;margin:22px 4px 10px}
+h3{font-size:15px;margin:18px 4px 8px;color:var(--sub);font-weight:600}
+.search{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:12px;padding:0 12px;height:38px;margin-bottom:12px}
+.search input{flex:1;border:0;background:none;outline:none;color:var(--text);font:inherit;font-size:16px}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;border:0;background:var(--card);color:var(--text);font:inherit;font-size:14px;font-weight:600;padding:8px 15px;border-radius:99px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--red);color:#fff}
+.list{background:var(--card);border-radius:18px;overflow:hidden}
+.item{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:.5px solid var(--line)}
+.item:last-child{border:0}
+.ico{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-size:24px;color:#fff;flex:none;background:linear-gradient(145deg,var(--c1),var(--c2))}
+.meta{flex:1;min-width:0}
+.meta b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.price{font-size:13px;font-weight:700;margin-top:3px;color:var(--red)}
+.get{border:0;background:var(--fill);color:var(--red);font:inherit;font-weight:700;font-size:14px;padding:7px 16px;border-radius:99px;cursor:pointer}
+.get:active{opacity:.6}
+a.get{display:inline-block;text-decoration:none;text-align:center}
+.get[disabled]{color:var(--sub);cursor:default}
+.mini{display:flex;flex-direction:column;gap:6px}
+.mini .get{padding:5px 12px;font-size:13px}
+.mini .del{color:var(--red2)}
+.empty{padding:28px;text-align:center;color:var(--sub);font-size:15px}
+.grp{background:var(--card);border-radius:18px;padding:6px 16px}
+.row{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:.5px solid var(--line)}
+.row:last-child{border:0}
+.row label{font-size:13px;color:var(--sub)}
+.row input,.row select,.row textarea{border:0;background:none;outline:none;color:var(--text);font:inherit;font-size:17px;padding:0;width:100%;resize:none}
+.row.inline{flex-direction:row;align-items:center;justify-content:space-between}
+.row.inline input{width:auto}
+.cta{display:block;width:100%;margin-top:16px;border:0;background:var(--red);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:15px;border-radius:14px;cursor:pointer}
+.cta:active{background:var(--red2)}
+.cta.ghost{background:var(--fill);color:var(--text);margin-top:8px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px}
+.step i{font-style:normal;font-size:22px}
+.step b{display:block;font-size:16px}
+.step span{font-size:14px;color:var(--sub)}
+.contact a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:.5px solid var(--line);color:var(--text);text-decoration:none;font-size:17px}
+.contact a:last-child{border:0}
+.contact a em{font-style:normal;color:var(--sub);font-size:15px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-top:.5px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs div{max-width:520px;margin:0 auto;display:flex}
+.tabs button{flex:1;border:0;background:none;color:var(--sub);font:inherit;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer}
+.tabs button span{font-size:22px;line-height:1.2}
+.tabs button[aria-selected="true"]{color:var(--red)}
+.tabs button[hidden]{display:none}
+.page{display:none}.page.on{display:block}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--text);padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:30;border:.5px solid var(--line)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+body{overflow-x:hidden}
+.hero{animation:glow 3s ease-in-out infinite}
+.hero h1{animation:glitch 4.5s infinite}
+.sticker{position:absolute;top:14px;right:14px;width:60px;height:60px;border-radius:50%;background:#ffd60a;color:#1c1c1e;font-size:12px;font-weight:900;line-height:1.05;display:grid;place-items:center;text-align:center;z-index:1;animation:wob 1.8s ease-in-out infinite;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.marq{margin:-6px -16px 18px;overflow:hidden;background:#ffd60a;color:#1c1c1e;transform:rotate(-1.5deg);font-weight:800;font-size:14px;white-space:nowrap;padding:7px 0}
+.marq div{display:inline-block;animation:mq 16s linear infinite}
+.marq span{padding-right:0}
+.item:first-child .get{animation:wig 3s infinite}
+.float{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.28}
+.float span{position:absolute;top:0}
+.sp{position:fixed;pointer-events:none;z-index:40;font-size:18px;line-height:1;margin:-9px 0 0 -9px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(255,59,48,0)}50%{box-shadow:0 0 34px rgba(255,59,48,.65),0 0 60px rgba(255,0,200,.25)}}
+@keyframes glitch{0%,90%,100%{transform:none;text-shadow:none}92%{transform:translate(-3px,1px) skewX(8deg);text-shadow:3px 0 #0ff,-3px 0 #f0f}94%{transform:translate(3px,-1px) skewX(-8deg);text-shadow:-3px 0 #0ff,3px 0 #f0f}96%{transform:translate(-2px,0);text-shadow:2px 0 #0ff,-2px 0 #f0f}}
+@keyframes wob{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(8deg) scale(1.14)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes wig{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-8deg)}92%{transform:rotate(8deg)}95%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.hero,.hero h1,.sticker,.marq div,.item .get{animation:none!important}.float{display:none}}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section class="page on" id="home">
+  <div class="hero">
+    <div class="sticker">HOT<br>SALE!</div>
+    <small>Marketplace akun game</small>
+    <h1 id="hBrand">NASTOREONTOP</h1>
+    <p id="hTag">Beli dan jual akun dengan aman lewat admin, transaksi jelas dan cepat.</p>
+    <div class="badges"><span>Garansi 24 jam</span><span>Rekber admin</span><span>Proses cepat</span></div>
+  </div>
+  <div class="marq" aria-hidden="true"><div><span>✨ GASKEUN KAK 🔥 AKUN MURMER 💎 REKBER ANTI ZONK ⚡ SULTAN WAJIB MAMPIR 🛒 STOK TERBATAS 💥 </span><span>✨ GASKEUN KAK 🔥 AKUN MURMER 💎 REKBER ANTI ZONK ⚡ SULTAN WAJIB MAMPIR 🛒 STOK TERBATAS 💥 </span></div></div>
+  <h2>Akun terbaru</h2>
+  <div class="list" id="homeList"></div>
+  <h2>Cara beli</h2>
+  <div class="steps">
+    <div class="step"><i>🔍</i><div><b>Pilih akun</b><span>Cari akun sesuai game dan budget kamu.</span></div></div>
+    <div class="step"><i>💬</i><div><b>Chat admin</b><span>Tekan Beli, kamu langsung diarahkan ke WhatsApp.</span></div></div>
+    <div class="step"><i>🔐</i><div><b>Bayar lewat rekber</b><span>Akun dikirim setelah pembayaran dikonfirmasi.</span></div></div>
+  </div>
+</section>
+
+<section class="page" id="shop">
+  <h2>Beli akun</h2>
+  <div class="search"><span>🔎</span><input id="q" type="search" placeholder="Cari akun atau game"></div>
+  <div class="seg" id="seg"></div>
+  <div class="list" id="shopList"></div>
+</section>
+
+<section class="page" id="sell">
+  <h2>Jual akun</h2>
+  <div class="grp">
+    <div class="row"><label for="sg">Game</label><select id="sg"><option>Mobile Legends</option><option>Free Fire</option><option>PUBG Mobile</option><option>Valorant</option><option>Genshin Impact</option></select></div>
+    <div class="row"><label for="sd">Detail akun</label><textarea id="sd" rows="3" placeholder="Rank, skin, hero, level"></textarea></div>
+    <div class="row"><label for="sp">Harga yang kamu mau (Rp)</label><input id="sp" type="number" inputmode="numeric" placeholder="500000"></div>
+    <div class="row"><label for="sn">Nama kamu</label><input id="sn" placeholder="Nama"></div>
+  </div>
+  <button class="cta" id="sellBtn">Kirim ke admin</button>
+</section>
+
+<section class="page" id="help">
+  <h2>Kontak</h2>
+  <div class="grp contact">
+    <a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp admin <em>Chat sekarang</em></a>
+    <a href="#" id="igLink">Instagram <em id="igTxt">@nastoreontop</em></a>
+    <a href="#" id="jam">Jam layanan <em id="jamTxt">09.00 – 23.00 WIB</em></a>
+  </div>
+  <h2>Ketentuan</h2>
+  <div class="grp">
+    <div class="row"><label>Keamanan</label><span>Transaksi dilakukan lewat admin sebagai rekber.</span></div>
+    <div class="row"><label>Garansi</label><span>Garansi 24 jam jika data akun tidak sesuai deskripsi.</span></div>
+    <div class="row"><label>Perhatian</label><span>Jual beli akun bisa melanggar aturan sebagian game. Risiko ditanggung masing-masing pihak.</span></div>
+  </div>
+</section>
+
+<section class="page" id="admin">
+  <h2>Admin</h2>
+  <h3 id="formTitle">Tambah akun</h3>
+  <div class="grp">
+    <div class="row"><label for="ag">Game</label><input id="ag" list="gl" placeholder="Mobile Legends"><datalist id="gl"><option value="Mobile Legends"><option value="Free Fire"><option value="PUBG Mobile"><option value="Valorant"><option value="Genshin Impact"></datalist></div>
+    <div class="row"><label for="an">Nama akun</label><input id="an" placeholder="Mythic Glory 120 Skin"></div>
+    <div class="row"><label for="ad">Detail</label><textarea id="ad" rows="2" placeholder="Rank, skin, hero"></textarea></div>
+    <div class="row"><label for="ap">Harga (Rp)</label><input id="ap" type="number" inputmode="numeric" placeholder="850000"></div>
+    <div class="row"><label for="ae">Emoji ikon</label><input id="ae" maxlength="4" placeholder="⚔️"></div>
+    <div class="row inline"><label for="as">Sudah terjual</label><input id="as" type="checkbox"></div>
+  </div>
+  <button class="cta" id="saveAcc">Simpan akun</button>
+  <button class="cta ghost" id="cancelAcc" hidden>Batal edit</button>
+
+  <h3>Daftar akun</h3>
+  <div class="list" id="admList"></div>
+  <button class="cta ghost" id="seedBtn" hidden>Isi akun contoh</button>
+
+  <h3>Pengaturan website</h3>
+  <div class="grp">
+    <div class="row"><label for="cb">Nama toko</label><input id="cb"></div>
+    <div class="row"><label for="ct">Slogan</label><textarea id="ct" rows="2"></textarea></div>
+    <div class="row"><label for="cw">Nomor WhatsApp (awali 62)</label><input id="cw" inputmode="numeric"></div>
+    <div class="row"><label for="ci">Instagram</label><input id="ci"></div>
+    <div class="row"><label for="cj">Jam layanan</label><input id="cj"></div>
+  </div>
+  <button class="cta" id="saveCfg">Simpan pengaturan</button>
+</section>
+
+</div>
+
+<nav class="tabs" role="tablist"><div>
+  <button role="tab" aria-selected="true" data-t="home"><span>🏠</span>Beranda</button>
+  <button role="tab" aria-selected="false" data-t="shop"><span>🛍️</span>Beli</button>
+  <button role="tab" aria-selected="false" data-t="sell"><span>💸</span>Jual</button>
+  <button role="tab" aria-selected="false" data-t="help"><span>💬</span>Kontak</button>
+  <button role="tab" aria-selected="false" data-t="admin" id="admTab" hidden><span>⚙️</span>Admin</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var shown=false;
+function G(){return window.gsap&&!RM?window.gsap:null}
+function pop(root){var g=G();if(!g||!root)return;var it=root.querySelectorAll(".item");if(it.length)g.from(it,{opacity:0,y:18,duration:.45,stagger:.07,ease:"power3.out",clearProps:"all"})}
+function anim(t){var g=G();if(!g)return;var p=document.getElementById(t);
+  g.from(p.querySelectorAll("h2,h3,.search,.seg,.grp,.cta"),{opacity:0,y:14,duration:.4,stagger:.06,ease:"power2.out",clearProps:"all"});
+  pop(p);
+  var b=document.querySelector('.tabs button[data-t="'+t+'"] span');
+  if(b)g.fromTo(b,{scale:.7},{scale:1,duration:.5,ease:"back.out(3)",clearProps:"all"});
+  if(window.ScrollTrigger)ScrollTrigger.refresh()}
+window.addEventListener("load",function(){var g=G();if(!g)return;
+  var tl=g.timeline({defaults:{ease:"power3.out"}});
+  tl.from(".hero",{opacity:0,y:30,scale:.96,duration:.7,clearProps:"all"})
+    .from(".hero small,.hero h1,.hero p",{opacity:0,y:16,duration:.5,stagger:.1,clearProps:"all"},"-=.4")
+    .from(".badges span",{opacity:0,scale:.6,duration:.45,stagger:.08,ease:"back.out(2.5)",clearProps:"all"},"-=.3");
+  if(window.ScrollTrigger){g.registerPlugin(ScrollTrigger);
+    g.from(".step",{scrollTrigger:{trigger:".steps",start:"top 88%"},opacity:0,y:26,duration:.5,stagger:.12,ease:"power2.out",clearProps:"all"})}
+});
+</script>
+<script>
+var CFG={brand:"NASTOREONTOP",tag:"Beli dan jual akun dengan aman lewat admin, transaksi jelas dan cepat.",wa:"6285150289032",ig:"@nastoreontop",jam:"09.00 – 23.00 WIB"};
+var SAMPLES=[
+ {n:"Mythic Glory 120 Skin",g:"Mobile Legends",d:"Epic Collector, 98 hero",p:850000,e:"⚔️"},
+ {n:"Sultan Booyah 80 Bundle",g:"Free Fire",d:"Grandmaster, 40 bundle",p:620000,e:"🔥"},
+ {n:"Conqueror Season 28",g:"PUBG Mobile",d:"Mythic Fashion, glacier",p:1450000,e:"🎯"},
+ {n:"Immortal Full Agent",g:"Valorant",d:"Immortal 1, 22 agent",p:1900000,e:"🛡️"}
+];
+var PAL=[["#5ac8fa","#0a60c9"],["#ff9f0a","#d1330a"],["#8e8e93","#3a3a3c"],["#ff453a","#8a0b13"],["#bf5af2","#5e2ea8"],["#ffd60a","#b88400"]];
+var ACC=null,failed=false,cur="Semua",isAdmin=false,editId=null,db=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rp(n){return "Rp"+(+n||0).toLocaleString("id-ID")}
+function pal(g){var h=0;String(g).split("").forEach(function(c){h+=c.charCodeAt(0)});return PAL[h%PAL.length]}
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");setTimeout(function(){el.classList.remove("on")},2200)}
+function waUrl(msg){return "https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(msg)}
+function wa(msg){var a=document.createElement("a");a.href=waUrl(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+
+function row(a){
+  var c=pal(a.g),sold=!!a.sold;
+  return '<div class="item"><div class="ico" style="--c1:'+c[0]+';--c2:'+c[1]+'">'+esc(a.e||"🎮")+'</div><div class="meta"><b>'+esc(a.n)+'</b><span>'+esc(a.g)+' · '+esc(a.d)+'</span><div class="price">'+rp(a.p)+'</div></div>'+
+  (sold?'<button class="get" disabled>Terjual</button>':'<a class="get" target="_blank" rel="noopener" href="'+esc(waUrl("Halo admin "+CFG.brand+", saya mau beli akun "+a.g+": "+a.n+" ("+rp(a.p)+")"))+'">Beli</a>')+'</div>';
+}
+function render(){
+  $("hBrand").textContent=CFG.brand;$("hTag").textContent=CFG.tag;document.title=CFG.brand+" – Jual Beli Akun";
+  $("igTxt").textContent=CFG.ig;$("jamTxt").textContent=CFG.jam;$("waLink").href="https://wa.me/"+CFG.wa;
+  var msg=ACC===null?'<div class="empty">Memuat akun…</div>':'';
+  if(ACC===null&&failed)msg='<div class="empty">Daftar akun belum bisa dimuat. Chat admin untuk stok terbaru.</div>';
+  var all=ACC||[],q=$("q").value.toLowerCase();
+  var out=all.filter(function(a){return (cur==="Semua"||a.g===cur)&&(a.n+a.g+a.d).toLowerCase().indexOf(q)>-1});
+  $("shopList").innerHTML=msg||(out.length?out.map(row).join(""):'<div class="empty">Tidak ada akun yang cocok. Coba game lain atau kata kunci berbeda.</div>');
+  var latest=all.filter(function(a){return !a.sold}).slice(0,3);
+  $("homeList").innerHTML=msg||(latest.length?latest.map(row).join(""):'<div class="empty">Belum ada akun tersedia. Chat admin untuk info stok.</div>');
+  var gs=["Semua"];all.forEach(function(a){if(gs.indexOf(a.g)<0)gs.push(a.g)});
+  if(gs.indexOf(cur)<0)cur="Semua";
+  $("seg").innerHTML=gs.map(function(g){return '<button aria-pressed="'+(g===cur)+'" data-g="'+esc(g)+'">'+esc(g)+'</button>'}).join("");
+  if(isAdmin){
+    $("admList").innerHTML=all.length?all.map(function(a){
+      var c=pal(a.g);
+      return '<div class="item"><div class="ico" style="--c1:'+c[0]+';--c2:'+c[1]+'">'+esc(a.e||"🎮")+'</div><div class="meta"><b>'+esc(a.n)+'</b><span>'+esc(a.g)+(a.sold?' · Terjual':'')+'</span><div class="price">'+rp(a.p)+'</div></div><div class="mini"><button class="get" data-edit="'+esc(a.id)+'">Edit</button><button class="get del" data-del="'+esc(a.id)+'">Hapus</button></div></div>';
+    }).join(""):'<div class="empty">Belum ada akun. Tambah lewat form di atas.</div>';
+    $("seedBtn").hidden=all.length>0;
+  }
+}
+function go(t){
+  document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id===t)});
+  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t)});
+  window.scrollTo(0,0);anim(t);
+}
+function fillCfg(){$("cb").value=CFG.brand;$("ct").value=CFG.tag;$("cw").value=CFG.wa;$("ci").value=CFG.ig;$("cj").value=CFG.jam}
+function resetForm(){
+  editId=null;["ag","an","ad","ap","ae"].forEach(function(i){$(i).value=""});$("as").checked=false;
+  $("formTitle").textContent="Tambah akun";$("saveAcc").textContent="Simpan akun";$("cancelAcc").hidden=true;
+}
+function find(id){return (ACC||[]).filter(function(a){return a.id===id})[0]}
+
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-t]");if(t)go(t.dataset.t);
+  var g=e.target.closest("[data-g]");if(g){cur=g.dataset.g;render();pop($("shopList"))}
+  var b=e.target.closest("[data-buy]");
+  if(b){var a=find(b.dataset.buy);if(a)wa("Halo admin "+CFG.brand+", saya mau beli akun "+a.g+": "+a.n+" ("+rp(a.p)+")")}
+  var ed=e.target.closest("[data-edit]");
+  if(ed){var x=find(ed.dataset.edit);if(x){editId=x.id;$("ag").value=x.g;$("an").value=x.n;$("ad").value=x.d||"";$("ap").value=x.p;$("ae").value=x.e||"";$("as").checked=!!x.sold;
+    $("formTitle").textContent="Edit akun";$("saveAcc").textContent="Simpan perubahan";$("cancelAcc").hidden=false;window.scrollTo(0,0)}}
+  var dl=e.target.closest("[data-del]");
+  if(dl&&db){var y=find(dl.dataset.del);if(y&&confirm("Hapus akun \""+y.n+"\"?"))db.doc("accounts/"+y.id).delete().then(function(){toast("Akun dihapus")}).catch(function(){toast("Gagal menghapus")})}
+});
+$("q").addEventListener("input",render);
+$("cancelAcc").addEventListener("click",resetForm);
+$("sellBtn").addEventListener("click",function(){
+  var g=$("sg").value,d=$("sd").value.trim(),p=$("sp").value,n=$("sn").value.trim();
+  if(!d||!p||!n){toast("Lengkapi detail, harga, dan nama dulu");return}
+  wa("Halo admin "+CFG.brand+", saya mau jual akun.\nGame: "+g+"\nDetail: "+d+"\nHarga: "+rp(p)+"\nNama: "+n);
+});
+$("saveAcc").addEventListener("click",function(){
+  if(!db)return;
+  var o={g:$("ag").value.trim(),n:$("an").value.trim(),d:$("ad").value.trim(),p:+$("ap").value,e:$("ae").value.trim()||"🎮",sold:$("as").checked};
+  if(!o.g||!o.n||!(o.p>0)){toast("Isi game, nama akun, dan harga");return}
+  var pr=editId?db.doc("accounts/"+editId).update(o):db.collection("accounts").add(Object.assign(o,{ts:Date.now()}));
+  pr.then(function(){toast(editId?"Perubahan disimpan":"Akun ditambahkan");resetForm()}).catch(function(){toast("Gagal menyimpan. Coba lagi.")});
+});
+$("seedBtn").addEventListener("click",function(){
+  if(!db)return;
+  Promise.all(SAMPLES.map(function(s,i){return db.collection("accounts").add(Object.assign({sold:false,ts:Date.now()+i},s))})).then(function(){toast("Akun contoh ditambahkan")}).catch(function(){toast("Gagal menambah")});
+});
+$("saveCfg").addEventListener("click",function(){
+  if(!db)return;
+  var wa=$("cw").value.replace(/\D/g,"");
+  if(!wa){toast("Nomor WhatsApp wajib diisi");return}
+  var o={brand:$("cb").value.trim()||CFG.brand,tag:$("ct").value.trim(),wa:wa,ig:$("ci").value.trim(),jam:$("cj").value.trim()};
+  db.doc("site/config").set(o).then(function(){toast("Pengaturan disimpan")}).catch(function(){toast("Gagal menyimpan")});
+});
+["igLink","jam"].forEach(function(id){$(id).addEventListener("click",function(e){e.preventDefault()})});
+
+render();fillCfg();
+(async function(){
+  var timer=setTimeout(function(){if(ACC===null){failed=true;render()}},10000);
+  try{
+    var user=await claude.use("user");
+    if(user){isAdmin=((await user.isOwner())||(await user.canEdit()))===true;$("admTab").hidden=!isAdmin}
+    db=await claude.use("db");
+  }catch(e){db=null}
+  if(!db){clearTimeout(timer);failed=true;render();return}
+  db.doc("site/config").onSnapshot(function(s){
+    var d=s.exists?s.data():null;
+    if(d)CFG=Object.assign({},CFG,d);
+    render();if(isAdmin)fillCfg();
+  },function(){});
+  db.collection("accounts").orderBy("ts","desc").onSnapshot(function(s){
+    clearTimeout(timer);ACC=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});render();if(!shown){shown=true;pop($("homeList"))}
+  },function(){clearTimeout(timer);if(ACC===null){failed=true}render()});
+})();
+</script>
+<script>
+(function(){
+  var g=G();if(!g)return;
+  var E=["✨","💥","⭐","🔥","💎","⚡","💖"],C=["#ff3b30","#ffd60a","#00e5ff","#ff2ad4","#30d158","#ffffff"];
+  function burst(x,y,n,big){
+    for(var i=0;i<n;i++){(function(i){
+      var s=document.createElement("div");s.className="sp";
+      if(big&&i%2){s.style.width="8px";s.style.height="12px";s.style.background=C[i%C.length];s.style.borderRadius="2px"}else s.textContent=E[i%E.length];
+      s.style.left=x+"px";s.style.top=y+"px";document.body.appendChild(s);
+      var a=Math.random()*Math.PI*2,d=(big?90:50)+Math.random()*(big?110:50);
+      g.to(s,{x:Math.cos(a)*d,y:Math.sin(a)*d-(big?40:0),rotation:Math.random()*540-270,scale:big?1.4:1,opacity:0,duration:.8+Math.random()*.5,ease:"power2.out",onComplete:function(){s.remove()}});
+    })(i)}
+  }
+  document.addEventListener("pointerdown",function(e){var big=!!e.target.closest(".get,.cta");burst(e.clientX,e.clientY,big?18:5,big)});
+  var box=document.createElement("div");box.className="float";document.body.insertBefore(box,document.body.firstChild);
+  for(var i=0;i<9;i++){var f=document.createElement("span");f.textContent=E[i%E.length];f.style.left=(Math.random()*92)+"%";f.style.fontSize=(18+Math.random()*22)+"px";box.appendChild(f);
+    g.fromTo(f,{y:window.innerHeight+40,rotation:-20},{y:-60,rotation:20,duration:9+Math.random()*8,repeat:-1,delay:Math.random()*8,ease:"none"});}
+})();
+</script>
+</body>
+</html>
